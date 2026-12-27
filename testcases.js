@@ -1,0 +1,31 @@
+// Test cases shared by the page (Test cases tab) and by run_tests.js.
+const TEST_CASES = [
+  { input: "likith@gmail.com", valid: true, checks: "Simple address" },
+  { input: "likith.kn@bit-bangalore.edu.in", valid: true, checks: "Dot in local part, hyphen and subdomain" },
+  { input: "user_01+toc@mail.example.org", valid: true, checks: "Special characters _ and +" },
+  { input: "7star@site9.co", valid: true, checks: "Starts with a digit, digit in domain" },
+  { input: "a@b.cc", valid: true, checks: "Shortest valid address" },
+  { input: "USER@EXAMPLE.COM", valid: true, checks: "Upper-case letters" },
+  { input: "x@mail.a1.in", valid: true, checks: "Middle label with a digit" },
+  { input: "", valid: false, checks: "Empty string" },
+  { input: "likithgmail.com", valid: false, checks: "No @" },
+  { input: "@gmail.com", valid: false, checks: "Nothing before @" },
+  { input: "likith@", valid: false, checks: "Nothing after @" },
+  { input: "likith@@gmail.com", valid: false, checks: "Two @ in a row" },
+  { input: "a@b@c.com", valid: false, checks: "Second @ in domain" },
+  { input: ".likith@gmail.com", valid: false, checks: "Starts with a dot" },
+  { input: "likith.@gmail.com", valid: false, checks: "Dot just before @" },
+  { input: "likith..kn@gmail.com", valid: false, checks: "Two dots in local part" },
+  { input: "likith@gmail", valid: false, checks: "No dot in domain" },
+  { input: "likith@gmail.", valid: false, checks: "Domain ends with a dot" },
+  { input: "likith@gmail.c", valid: false, checks: "One-letter ending" },
+  { input: "likith@gmail.c0m", valid: false, checks: "Digit in the ending" },
+  { input: "likith@gmail..com", valid: false, checks: "Two dots in domain" },
+  { input: "likith@-gmail.com", valid: false, checks: "Label starts with a hyphen" },
+  { input: "likith@gmail-.com", valid: false, checks: "Label ends with a hyphen" },
+  { input: "likith@g_mail.com", valid: false, checks: "Underscore in domain" },
+  { input: "likith p@gmail.com", valid: false, checks: "Space" },
+  { input: "likith#1@gmail.com", valid: false, checks: "Character outside the allowed set" },
+];
+
+if (typeof module !== "undefined") module.exports = { TEST_CASES };

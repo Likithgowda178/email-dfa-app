@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Address Validation Using DFA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Email Address Validation Using DFA</h1>
+  <p>Theory of Computation, BCS503</p>
+</header>
+<main>
+  <section id="checker">
+    <form id="form">
+      <label for="email">Email address</label>
+      <div class="row">
+        <input id="email" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="likith.kn@gmail.com">
+        <button type="submit" class="primary">Validate</button>
+        <button type="button" id="step">Step</button>
+        <button type="button" id="play">Play</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </form>
+    <div id="tape" aria-label="Input symbols"></div>
+    <p id="result" role="status"></p>
+  </section>
+
+  <section id="diagram">
+    <h2>State diagram</h2>
+    <div class="scroll"><svg id="graph" viewBox="0 36 1000 470" role="img" aria-label="State diagram of the DFA"></svg></div>
+    <p class="note">L = letter, D = digit, S = one of _ % +. Any move not drawn goes to the dead state qd.</p>
+  </section>
+
+  <div class="columns">
+    <section id="tracebox">
+      <h2>Trace</h2>
+      <div class="scroll tall"><table><thead><tr><th>Step</th><th>State</th><th>Symbol</th><th>Class</th><th>Next state</th></tr></thead><tbody id="trace"></tbody></table></div>
+    </section>
+    <section id="tablebox">
+      <h2>Transition table</h2>
+      <div class="scroll"><table id="delta"></table></div>
+      <p id="meaning" class="note"></p>
+    </section>
+  </div>
+
+  <section id="tests">
+    <div class="row head"><h2>Test cases</h2><button type="button" id="runtests">Run all</button><span id="summary" role="status"></span></div>
+    <div class="scroll"><table><thead><tr><th>No.</th><th>Input</th><th>Checks</th><th>Expected</th><th>DFA result</th><th>Final state</th><th>Status</th></tr></thead><tbody id="testrows"></tbody></table></div>
+  </section>
+</main>
+<script src="dfa.js"></script>
+<script src="testcases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
